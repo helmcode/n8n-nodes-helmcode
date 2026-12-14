@@ -1,4 +1,4 @@
-# n8n-nodes-helmcode
+# @helmcode/n8n-nodes-helmcode
 
 This is an n8n community node. It lets you use [Helmcode](https://helmcode.com) language models in your n8n workflows and AI agents.
 
@@ -16,7 +16,7 @@ Helmcode serves open-weight models on its own infrastructure in the EU (Germany 
 
 ## Installation
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation. The package name is `n8n-nodes-helmcode`.
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation. The package name is `@helmcode/n8n-nodes-helmcode`.
 
 ## Operations
 
