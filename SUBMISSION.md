@@ -25,6 +25,15 @@ n8n verifies community nodes through its Creator Portal. Requirements checked on
 3. Make the repository public.
 4. Run `npm run release` on a machine with the repository cloned. It lints, builds, asks for the version, tags and pushes; the tag triggers `publish.yml`, which publishes with provenance.
 
+### Before the first release
+
+Checked on 2026-12-15 against npm's docs on [trusted publishers](https://docs.npmjs.com/trusted-publishers) and [provenance](https://docs.npmjs.com/generating-provenance-statements):
+
+- **Allow `npm publish` in the Trusted Publisher.** New configurations only allow `npm stage publish` by default, and `publish.yml` runs `npm publish`.
+- **Configure it just before releasing.** A new configuration expires if it has no successful publish within 2 days. It cannot be edited afterwards: delete it and create it again.
+- **Make the repository public before pushing the tag.** npm does not generate provenance from a private repository.
+- **The first publish may need a token.** npm's docs do not say whether a Trusted Publisher can be set up for a package that does not exist yet. If it cannot, publish the first version with option B in `publish.yml` (the `NPM_TOKEN` secret), then set up the Trusted Publisher and delete the token, in npm and in GitHub.
+
 ## Submitting
 
 1. Run the scanner on the published package.
