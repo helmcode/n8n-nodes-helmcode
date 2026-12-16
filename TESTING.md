@@ -28,7 +28,7 @@ HELMCODE_API_KEY=... npm run test:live   # about five small calls to the Helmcod
 | 6 | Add a tool to the agent (for example **Calculator**) and ask for a sum | The tool runs and the answer uses its result |
 | 7 | Add the option **Reasoning Effort** = None with `qwen3.6` | An answer, faster |
 | 8 | Use the node in a **Basic LLM Chain** with a structured output parser | Parsed output |
-| 9 | Pick `glm5.3` with a key that does not have the add-on | A readable error from Helmcode |
+| 9 | Pick `glm5.3` with a key that does not have the add-on | The notification shows n8n's generic text for a 402, "Payment required - perhaps check your payment details?". Open the **Helmcode Chat Model** node in the execution: its output shows Helmcode's own message, which names the add-on and where to enable it |
 | 10 | Check the execution log of the model node | Token usage is shown |
 
 After the package is on npm, also run n8n's scanner, which the verification asks for:
