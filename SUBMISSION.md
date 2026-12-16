@@ -13,26 +13,26 @@ n8n verifies community nodes through its Creator Portal. Requirements checked on
 | No environment variables, no file access | Done |
 | Interface and documentation in English | Done |
 | `npm run lint` passes | Done |
-| Public GitHub repository whose URL matches `repository` in `package.json` | **To do**: the repository is private until the team has reviewed it |
-| Published on npm from GitHub Actions with a provenance statement (required since 2026-05-01; a package published from a laptop is not accepted) | **To do**: see below |
-| `npx @n8n/scan-community-package @helmcode/n8n-nodes-helmcode` passes | **To do**: it scans the published package |
+| Public GitHub repository whose URL matches `repository` in `package.json` | Done (public since 2026-12-16) |
+| Published on npm from GitHub Actions with a provenance statement (required since 2026-05-01; a package published from a laptop is not accepted) | Done (0.1.0, 2026-12-16) |
+| `npx @n8n/scan-community-package @helmcode/n8n-nodes-helmcode` passes | Done (0.1.0, 2026-12-16) |
 | One third-party service per package; not a copy of an existing node | Yes: this is Helmcode's own node for its own API |
 
 ## Publishing to npm
 
-1. Create the `helmcode` organisation on npmjs.com (free for public packages) with a helmcode.com address. The package is named `@helmcode/n8n-nodes-helmcode`: n8n treats a node as the vendor's official one when the npm scope, the email domain and the GitHub organisation match the service. The name cannot change after the first release without a new package.
-2. On npmjs.com, add this repository and `publish.yml` as a Trusted Publisher for the package (the steps are at the top of `.github/workflows/publish.yml`). No token is stored anywhere.
-3. Make the repository public.
-4. Run `npm run release` on a machine with the repository cloned. It lints, builds, asks for the version, tags and pushes; the tag triggers `publish.yml`, which publishes with provenance.
+The package belongs to the `helmcode` organisation on npmjs.com. n8n treats a node as the vendor's official one when the npm scope, the email domain and the GitHub organisation match the service.
 
-### Before the first release
+To release a version, run `npm run release` on a clean `main`. It lints, builds, asks for the version, tags and pushes; the tag triggers `publish.yml`, which publishes with provenance. A new package or version can take a few minutes to show up on npm.
 
-Checked on 2026-12-15 against npm's docs on [trusted publishers](https://docs.npmjs.com/trusted-publishers) and [provenance](https://docs.npmjs.com/generating-provenance-statements):
+0.1.0 was published with the `NPM_TOKEN` repository secret (option B in `publish.yml`). The token expires, and no version can be published without a valid one.
 
-- **Allow `npm publish` in the Trusted Publisher.** New configurations only allow `npm stage publish` by default, and `publish.yml` runs `npm publish`.
-- **Configure it just before releasing.** A new configuration expires if it has no successful publish within 2 days. It cannot be edited afterwards: delete it and create it again.
-- **Make the repository public before pushing the tag.** npm does not generate provenance from a private repository.
-- **The first publish may need a token.** npm's docs do not say whether a Trusted Publisher can be set up for a package that does not exist yet. If it cannot, publish the first version with option B in `publish.yml` (the `NPM_TOKEN` secret), then set up the Trusted Publisher and delete the token, in npm and in GitHub.
+### Moving to a Trusted Publisher
+
+With a Trusted Publisher (option A in `publish.yml`) no token is stored. Checked on 2026-12-15 against [npm's docs](https://docs.npmjs.com/trusted-publishers):
+
+- **Allow `npm publish`.** New configurations only allow `npm stage publish` by default, and `publish.yml` runs `npm publish`.
+- **Set it up just before a release.** A new configuration expires if it has no successful publish within 2 days. It cannot be edited: delete it and create it again.
+- **Remove the `NPM_TOKEN` secret before that release**, so that the workflow uses the Trusted Publisher, and revoke the token on npmjs.com once the release works.
 
 ## Submitting
 
