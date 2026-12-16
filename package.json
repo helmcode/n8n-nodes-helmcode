@@ -1,5 +1,5 @@
 {
-	"name": "n8n-nodes-helmcode",
+	"name": "@helmcode/n8n-nodes-helmcode",
 	"version": "0.1.0",
 	"description": "n8n chat model node for Helmcode: open-weight models served in the EU through an OpenAI-compatible API",
 	"license": "MIT",
@@ -29,6 +29,9 @@
 		"test:live": "node scripts/live-check.js",
 		"release": "n8n-node release",
 		"prepublishOnly": "n8n-node prerelease"
+	},
+	"publishConfig": {
+		"access": "public"
 	},
 	"files": [
 		"dist"

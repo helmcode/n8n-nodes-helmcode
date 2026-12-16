@@ -34,5 +34,5 @@ HELMCODE_API_KEY=... npm run test:live   # about five small calls to the Helmcod
 After the package is on npm, also run n8n's scanner, which the verification asks for:
 
 ```bash
-npx @n8n/scan-community-package n8n-nodes-helmcode
+npx @n8n/scan-community-package @helmcode/n8n-nodes-helmcode
 ```
