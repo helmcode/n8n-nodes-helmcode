@@ -16,14 +16,6 @@ test('only language models are offered', () => {
 	assert.equal(isChatModelId(''), false);
 });
 
-test('variants of a listed model are hidden unless they are public', () => {
-	const list = (...ids) => chatModelIds({ data: ids.map((id) => ({ id })) });
-	assert.deepEqual(list('gemma4', 'gemma4-internal'), ['gemma4']);
-	assert.deepEqual(list('gemma4-internal', 'gemma4'), ['gemma4']);
-	assert.deepEqual(list('glm5.3', 'glm5.3-flash', 'glm5.3-flash-internal'), ['glm5.3', 'glm5.3-flash']);
-	assert.deepEqual(list('deepseek-v4-flash', 'qwen4-35b-a3b'), ['deepseek-v4-flash', 'qwen4-35b-a3b']);
-});
-
 test('requests use Chat Completions and pass reasoning effort only when set', () => {
 	assert.equal(modelSettings({}).useResponsesApi, false);
 	assert.equal(modelSettings({}).additionalParams, undefined);

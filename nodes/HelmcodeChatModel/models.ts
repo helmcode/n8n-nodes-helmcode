@@ -9,28 +9,12 @@ export function isChatModelId(id: string): boolean {
 	return id.length > 0 && !NOT_CHAT.test(id) && !id.endsWith('-test');
 }
 
-/** Suffixes of variants that are models in their own right. */
-const PUBLIC_VARIANTS = new Set(['flash']);
-
-/**
- * True for `<listed model>-<suffix>` when the suffix is not a public one. Such ids are
- * special builds of a model that is already in the list, so the list leaves them out.
- * This only tidies the list: what a key can call is decided by the API.
- */
-function isUnlistedVariant(id: string, ids: string[]): boolean {
-	return ids.some(
-		(base) => id.startsWith(`${base}-`) && !PUBLIC_VARIANTS.has(id.slice(base.length + 1)),
-	);
-}
-
 export function chatModelIds(payload: unknown): string[] {
 	const data = (payload as { data?: Array<{ id?: unknown }> } | undefined)?.data;
 	if (!Array.isArray(data)) return [];
-	const ids = data
+	return data
 		.map((model) => (typeof model?.id === 'string' ? model.id : ''))
-		.filter(isChatModelId);
-	return ids
-		.filter((id) => !isUnlistedVariant(id, ids))
+		.filter(isChatModelId)
 		.sort((a, b) => a.localeCompare(b));
 }
 
