@@ -18,7 +18,7 @@ export class HelmcodeChatModel implements INodeType {
 		group: ['transform'],
 		version: [1],
 		subtitle: '={{$parameter["model"]}}',
-		description: 'Open-weight chat models served by Helmcode in the EU, for AI agents and chains',
+		description: 'Open-weight chat models from Helmcode, for AI agents and chains',
 		defaults: {
 			name: 'Helmcode Chat Model',
 		},

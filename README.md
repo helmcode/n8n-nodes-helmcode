@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Helmcode](https://helmcode.com) language models in your n8n workflows and AI agents.
 
-Helmcode serves open-weight models on its own infrastructure in the EU (Germany and Finland), behind an OpenAI-compatible API and with no logging of prompts or answers.
+Helmcode serves open-weight models through an OpenAI-compatible API, with no logging of prompts or answers.
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/n8n-community-license/) workflow automation platform.
 
