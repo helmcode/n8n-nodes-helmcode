@@ -59,4 +59,5 @@ The node sends your prompts, tool definitions and tool results to Helmcode, and 
 
 ## Version history
 
+- **0.1.1**: reworded descriptions. The node works the same.
 - **0.1.0**: first release. Helmcode Chat Model node and Helmcode API credential.
