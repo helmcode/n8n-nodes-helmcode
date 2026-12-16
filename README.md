@@ -22,7 +22,7 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 The package adds one node, **Helmcode Chat Model**. It is a chat model sub-node: connect it to the **Model** input of an **AI Agent**, a **Basic LLM Chain** or any other node that takes a language model.
 
-- **Model**: a list loaded from your Helmcode account. It shows the language models your key can call and leaves out the embedding, rerank and speech models.
+- **Model**: a list loaded from your Helmcode account. It shows the language models your key can call and leaves out the embedding, rerank and speech models, and special builds of a model that is already listed.
 - **Options**: Maximum Number of Tokens, Maximum Number of Retries, Reasoning Effort, Sampling Temperature, Timeout and Top P.
 
 Tools connected to the agent reach the model as function calls, which every Helmcode language model supports.
